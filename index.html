@@ -156,7 +156,7 @@ document.getElementById("adminPanel").style.display="block";
 
 showAdmin();
 
-}catch(e){alert("Connexion impossible : vérifiez l'email et le mot de passe.");}
+}catch(e){alert("Erreur Firebase : "+e.code+" - "+e.message);}
 
 }
 
