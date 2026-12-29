@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>L'atelier du Pizzaiolo</title>
+
+<style>
+
+body{font-family:Arial;background:#fff8ef;color:#29231f;margin:0;text-align:center}
+
+header{background:#29231f;color:white;padding:28px 12px}
+
+h1{margin:5px;color:#e8a33b}
+
+main{max-width:700px;margin:auto;padding:18px}
+
+.item{background:white;margin:12px 0;padding:16px;border-radius:12px;display:flex;justify-content:space-between;gap:10px;text-align:left;box-shadow:0 2px 8px #ddd}
+
+.price{color:#b46b16;font-weight:bold;white-space:nowrap}
+
+button{background:#b46b16;color:white;border:0;padding:11px 16px;border-radius:7px;margin:5px;cursor:pointer}
+
+input{padding:11px;margin:5px;border:1px solid #ccc;border-radius:6px}
+
+#adminPanel{display:none;background:#f1e7d9;padding:15px;border-radius:10px}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>L'atelier du Pizzaiolo</h1>
+
+<p>Bienvenue chez nous !</p>
+
+</header>
+
+<main>
+
+<h2>Notre Menu</h2>
+
+<div id="menu">Chargement du menu...</div>
+
+<hr>
+
+<button onclick="adminLogin()">Espace Admin</button>
+
+<section id="adminPanel">
+
+<h3>Gestion du menu</h3>
+
+<input id="dish" placeholder="Nom du plat">
+
+<input id="price" placeholder="Prix (DA)" type="number">
+
+<button onclick="addDish()">Ajouter</button>
+
+<div id="adminList"></div>
+
+<button onclick="logout()">Déconnexion</button>
+
+</section>
+
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+
+const firebaseConfig = {
+
+apiKey: "AIzaSyCWpkJCZTncq1LJVzh7PywYd-DYFcAWsVhQ",
+
+authDomain: "atelier-pizzaiolo.firebaseapp.com",
+
+databaseURL: "https://atelier-pizzaiolo-default-rtdb.europe-west1.firebasedatabase.app",
+
+projectId: "atelier-pizzaiolo",
+
+storageBucket: "atelier-pizzaiolo.firebasestorage.app",
+
+messagingSenderId: "417078010353",
+
+appId: "1:417078010353:web:9672963c5f521d79e0e450"
+
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+
+const db = firebase.database();
+
+let dishes = {};
+
+db.ref("menu").on("value", snapshot => {
+
+dishes = snapshot.val() || {};
+
+showMenu();
+
+showAdmin();
+
+});
+
+function showMenu(){
+
+const menu = document.getElementById("menu");
+
+const entries = Object.entries(dishes);
+
+menu.innerHTML = entries.length ? "" : "Le menu sera bientôt disponible.";
+
+entries.forEach(([id,d]) => {
+
+menu.innerHTML += `<div class="item"><span>${safe(d.name)}</span><span class="price">${safe(d.price)} DA</span></div>`;
+
+});
+
+}
+
+function safe(value){
+
+return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+}
+
+async function adminLogin(){
+
+const email = prompt("Email administrateur :");
+
+if(!email)return;
+
+const password = prompt("Mot de passe :");
+
+if(!password)return;
+
+try{
+
+await auth.signInWithEmailAndPassword(email,password);
+
+document.getElementById("adminPanel").style.display="block";
+
+showAdmin();
+
+}catch(e){alert("Connexion impossible : vérifiez l'email et le mot de passe.");}
+
+}
+
+function showAdmin(){
+
+if(!auth.currentUser)return;
+
+document.getElementById("adminPanel").style.display="block";
+
+const list=document.getElementById("adminList");
+
+list.innerHTML="";
+
+Object.entries(dishes).forEach(([id,d])=>{
+
+const line=document.createElement("p");
+
+line.textContent=d.name+" - "+d.price+" DA ";
+
+const edit=document.createElement("button");
+
+edit.textContent="Modifier";
+
+edit.onclick=()=>editDish(id);
+
+const del=document.createElement("button");
+
+del.textContent="Supprimer";
+
+del.onclick=()=>deleteDish(id);
+
+line.append(edit,del);
+
+list.appendChild(line);
+
+});
+
+}
+
+async function addDish(){
+
+const name=document.getElementById("dish").value.trim();
+
+const price=document.getElementById("price").value.trim();
+
+if(!name||!price)return alert("Entrez le nom et le prix.");
+
+try{
+
+await db.ref("menu").push({name,price});
+
+document.getElementById("dish").value="";
+
+document.getElementById("price").value="";
+
+}catch(e){alert("Erreur d'enregistrement. Vérifiez les règles Firebase.");}
+
+}
+
+async function editDish(id){
+
+const d=dishes[id];
+
+const name=prompt("Nom du plat :",d.name);
+
+if(name===null)return;
+
+const price=prompt("Prix en DA :",d.price);
+
+if(price===null)return;
+
+try{await db.ref("menu/"+id).set({name:name.trim(),price:price.trim()});}
+
+catch(e){alert("Modification impossible.");}
+
+}
+
+async function deleteDish(id){
+
+if(confirm("Supprimer ce plat ?")){
+
+try{await db.ref("menu/"+id).remove();}
+
+catch(e){alert("Suppression impossible.");}
+
+}
+
+}
+
+async function logout(){
+
+await auth.signOut();
+
+document.getElementById("adminPanel").style.display="none";
+
+}
+
+</script>
+
+</body>
+
+</html>
