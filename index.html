@@ -499,17 +499,15 @@ document.getElementById("loginForm").onsubmit = async (event) => {
 
   event.preventDefault();
 
+  loginError.textContent = "";
+
   const email = document.getElementById("email").value.trim();
 
   const password = document.getElementById("password").value;
 
-  loginError.textContent = "Connexion en cours...";
-
   try {
 
     await auth.signInWithEmailAndPassword(email, password);
-
-    loginError.textContent = "";
 
     loginBox.style.display = "none";
 
@@ -520,7 +518,6 @@ document.getElementById("loginForm").onsubmit = async (event) => {
   } catch (error) {
 
     loginError.textContent =
-
       "Connexion impossible : " + error.message;
 
   }
@@ -587,7 +584,7 @@ function showAdmin() {
 
   });
 
-}
+} 
 
 // AJOUTER OU MODIFIER UN PLAT
 
