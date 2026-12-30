@@ -8,27 +8,201 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>L'atelier du Pizzaiolo</title>
+<title>L'Atelier du Pizzaiolo</title>
 
 <style>
 
-body{font-family:Arial;background:#fff8ef;color:#29231f;margin:0;text-align:center}
+*{box-sizing:border-box}
 
-header{background:#29231f;color:white;padding:28px 12px}
+body{
 
-h1{margin:5px;color:#e8a33b}
+  margin:0;
 
-main{max-width:700px;margin:auto;padding:18px}
+  font-family:Arial,sans-serif;
 
-.item{background:white;margin:12px 0;padding:16px;border-radius:12px;display:flex;justify-content:space-between;gap:10px;text-align:left;box-shadow:0 2px 8px #ddd}
+  background:#fff8ef;
 
-.price{color:#b46b16;font-weight:bold;white-space:nowrap}
+  color:#29231f;
 
-button{background:#b46b16;color:white;border:0;padding:11px 16px;border-radius:7px;margin:5px;cursor:pointer}
+  text-align:center;
 
-input{padding:11px;margin:5px;border:1px solid #ccc;border-radius:6px}
+}
 
-#adminPanel{display:none;background:#f1e7d9;padding:15px;border-radius:10px}
+header{
+
+  background:#29231f;
+
+  color:white;
+
+  padding:35px 15px;
+
+}
+
+header h1{
+
+  color:#e8a33b;
+
+  margin:5px;
+
+  font-size:30px;
+
+}
+
+header p{margin:10px 0 0}
+
+main{
+
+  max-width:750px;
+
+  margin:auto;
+
+  padding:20px;
+
+}
+
+h2{color:#8d5018}
+
+.item{
+
+  background:white;
+
+  margin:12px 0;
+
+  padding:17px;
+
+  border-radius:12px;
+
+  display:flex;
+
+  justify-content:space-between;
+
+  gap:10px;
+
+  text-align:left;
+
+  box-shadow:0 2px 8px #ddd;
+
+}
+
+.price{
+
+  color:#b46b16;
+
+  font-weight:bold;
+
+  white-space:nowrap;
+
+}
+
+button{
+
+  background:#b46b16;
+
+  color:white;
+
+  border:0;
+
+  padding:12px 18px;
+
+  border-radius:7px;
+
+  margin:5px;
+
+  cursor:pointer;
+
+  font-size:15px;
+
+}
+
+button:hover{background:#8d5018}
+
+input{
+
+  display:block;
+
+  width:100%;
+
+  padding:13px;
+
+  margin:10px 0;
+
+  border:1px solid #ccc;
+
+  border-radius:7px;
+
+  font-size:16px;
+
+}
+
+#adminPanel{
+
+  display:none;
+
+  background:#f1e7d9;
+
+  padding:18px;
+
+  border-radius:12px;
+
+  margin-top:20px;
+
+  text-align:center;
+
+}
+
+#loginBox{
+
+  display:none;
+
+  background:white;
+
+  padding:20px;
+
+  border-radius:12px;
+
+  margin:20px auto;
+
+  box-shadow:0 2px 10px #ddd;
+
+  max-width:400px;
+
+}
+
+#loginError,#menuError{
+
+  color:#b00020;
+
+  font-weight:bold;
+
+}
+
+.adminDish{
+
+  background:white;
+
+  padding:12px;
+
+  margin:10px 0;
+
+  border-radius:8px;
+
+}
+
+.secondary{background:#555}
+
+.danger{background:#b3261e}
+
+footer{
+
+  margin-top:35px;
+
+  padding:20px;
+
+  background:#29231f;
+
+  color:white;
+
+}
 
 </style>
 
@@ -38,9 +212,9 @@ input{padding:11px;margin:5px;border:1px solid #ccc;border-radius:6px}
 
 <header>
 
-<h1>L'atelier du Pizzaiolo</h1>
+  <h1>L'Atelier du Pizzaiolo</h1>
 
-<p>Bienvenue chez nous !</p>
+  <p>Bienvenue chez nous !</p>
 
 </header>
 
@@ -50,27 +224,125 @@ input{padding:11px;margin:5px;border:1px solid #ccc;border-radius:6px}
 
 <div id="menu">Chargement du menu...</div>
 
+<p id="menuError"></p>
+
 <hr>
 
-<button onclick="adminLogin()">Espace Admin</button>
+<button id="adminButton">Espace Admin</button>
+
+<div id="loginBox">
+
+  <h3>Connexion administrateur</h3>
+
+  <form id="loginForm">
+
+    <input
+
+      id="email"
+
+      type="email"
+
+      placeholder="Adresse e-mail"
+
+      autocomplete="username"
+
+      required
+
+    >
+
+    <input
+
+      id="password"
+
+      type="password"
+
+      placeholder="Mot de passe"
+
+      autocomplete="current-password"
+
+      required
+
+    >
+
+    <button type="submit">Se connecter</button>
+
+    <button type="button" class="secondary" id="closeLogin">
+
+      Fermer
+
+    </button>
+
+  </form>
+
+  <p id="loginError"></p>
+
+</div>
 
 <section id="adminPanel">
 
-<h3>Gestion du menu</h3>
+  <h3>Gestion du menu</h3>
 
-<input id="dish" placeholder="Nom du plat">
+  <form id="dishForm">
 
-<input id="price" placeholder="Prix (DA)" type="number">
+    <input
 
-<button onclick="addDish()">Ajouter</button>
+      id="dish"
 
-<div id="adminList"></div>
+      type="text"
 
-<button onclick="logout()">Déconnexion</button>
+      placeholder="Nom du plat"
+
+      required
+
+    >
+
+    <input
+
+      id="price"
+
+      type="number"
+
+      min="0"
+
+      step="1"
+
+      placeholder="Prix (DA)"
+
+      required
+
+    >
+
+    <button type="submit" id="saveDish">Ajouter</button>
+
+    <button type="button" class="secondary" id="cancelEdit"
+
+      style="display:none">
+
+      Annuler
+
+    </button>
+
+  </form>
+
+  <h3>Liste des plats</h3>
+
+  <div id="adminList"></div>
+
+  <button class="danger" id="logoutButton">
+
+    Déconnexion
+
+  </button>
 
 </section>
 
 </main>
+
+<footer>
+
+  L'Atelier du Pizzaiolo
+
+</footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 
@@ -80,179 +352,359 @@ input{padding:11px;margin:5px;border:1px solid #ccc;border-radius:6px}
 
 <script>
 
+// CONFIGURATION FIREBASE
+
 const firebaseConfig = {
 
-apiKey: "AIzaSyCWpkJCZTncq1LJVzh7PywYd-DYFcAWsVhQ",
+  apiKey: "AIzaSyCWpkJCZTncq1LJVzh7PywY-DYFcAWsVhQ",
 
-authDomain: "atelier-pizzaiolo.firebaseapp.com",
+  authDomain: "atelier-pizzaiolo.firebaseapp.com",
 
-databaseURL: "https://atelier-pizzaiolo-default-rtdb.europe-west1.firebasedatabase.app",
+  databaseURL: "https://atelier-pizzaiolo-default-rtdb.europe-west1.firebasedatabase.app",
 
-projectId: "atelier-pizzaiolo",
+  projectId: "atelier-pizzaiolo",
 
-storageBucket: "atelier-pizzaiolo.firebasestorage.app",
+  storageBucket: "atelier-pizzaiolo.firebasestorage.app",
 
-messagingSenderId: "417078010353",
+  messagingSenderId: "417078010353",
 
-appId: "1:417078010353:web:9672963c5f521d79e0e450"
+  appId: "1:417078010353:web:9672963c5f521d79e0e450"
 
 };
 
-firebase.initializeApp(firebaseConfig);
+// INITIALISATION
+
+if (!firebase.apps.length) {
+
+  firebase.initializeApp(firebaseConfig);
+
+}
 
 const auth = firebase.auth();
 
 const db = firebase.database();
 
+const menuRef = db.ref("menu");
+
 let dishes = {};
 
-db.ref("menu").on("value", snapshot => {
+let editingId = null;
 
-dishes = snapshot.val() || {};
+// ELEMENTS
 
-showMenu();
+const menuElement = document.getElementById("menu");
 
-showAdmin();
+const menuError = document.getElementById("menuError");
+
+const loginBox = document.getElementById("loginBox");
+
+const loginError = document.getElementById("loginError");
+
+const adminPanel = document.getElementById("adminPanel");
+
+const adminList = document.getElementById("adminList");
+
+// AFFICHAGE DU MENU
+
+function showMenu() {
+
+  menuElement.innerHTML = "";
+
+  menuError.textContent = "";
+
+  const entries = Object.entries(dishes);
+
+  if (entries.length === 0) {
+
+    menuElement.textContent = "Le menu sera bientôt disponible.";
+
+    return;
+
+  }
+
+  entries.forEach(([id, dish]) => {
+
+    const item = document.createElement("div");
+
+    item.className = "item";
+
+    const name = document.createElement("span");
+
+    name.textContent = dish.name || "";
+
+    const price = document.createElement("span");
+
+    price.className = "price";
+
+    price.textContent = (dish.price ?? "") + " DA";
+
+    item.append(name, price);
+
+    menuElement.appendChild(item);
+
+  });
+
+}
+
+// CHARGEMENT FIREBASE
+
+menuRef.on("value", (snapshot) => {
+
+  dishes = snapshot.val() || {};
+
+  showMenu();
+
+  showAdmin();
+
+}, (error) => {
+
+  menuElement.textContent = "Impossible de charger le menu.";
+
+  menuError.textContent =
+
+    "Erreur Firebase : " + error.message;
 
 });
 
-function showMenu(){
+// OUVRIR CONNEXION ADMIN
 
-const menu = document.getElementById("menu");
+document.getElementById("adminButton").onclick = () => {
 
-const entries = Object.entries(dishes);
+  loginError.textContent = "";
 
-menu.innerHTML = entries.length ? "" : "Le menu sera bientôt disponible.";
+  loginBox.style.display = "block";
 
-entries.forEach(([id,d]) => {
+};
 
-menu.innerHTML += `<div class="item"><span>${safe(d.name)}</span><span class="price">${safe(d.price)} DA</span></div>`;
+// FERMER CONNEXION
 
-});
+document.getElementById("closeLogin").onclick = () => {
 
-}
+  loginBox.style.display = "none";
 
-function safe(value){
+};
 
-return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// CONNEXION ADMIN
 
-}
+document.getElementById("loginForm").onsubmit = async (event) => {
 
-async function adminLogin(){
+  event.preventDefault();
 
-const email = window.prompt("Email :");
-if(!email)return;
+  const email = document.getElementById("email").value.trim();
 
-const password = window.prompt("Mot de passe :");
-if(!password)return;
+  const password = document.getElementById("password").value;
 
-try{
-await auth.signInWithEmailAndPassword(email.trim(),password);
+  loginError.textContent = "Connexion en cours...";
 
-document.getElementById("adminPanel").style.display="block";
+  try {
 
-showAdmin();
+    await auth.signInWithEmailAndPassword(email, password);
 
-}catch(e){
-alert("Erreur Firebase : "+e.code);
-}
+    loginError.textContent = "";
 
-}
-}
+    loginBox.style.display = "none";
 
-function showAdmin(){
+    adminPanel.style.display = "block";
 
-if(!auth.currentUser)return;
+    showAdmin();
 
-document.getElementById("adminPanel").style.display="block";
+  } catch (error) {
 
-const list=document.getElementById("adminList");
+    loginError.textContent =
 
-list.innerHTML="";
+      "Connexion impossible : " + error.message;
 
-Object.entries(dishes).forEach(([id,d])=>{
+  }
 
-const line=document.createElement("p");
+};
 
-line.textContent=d.name+" - "+d.price+" DA ";
+// SURVEILLER LA CONNEXION
 
-const edit=document.createElement("button");
+auth.onAuthStateChanged((user) => {
 
-edit.textContent="Modifier";
+  if (user) {
 
-edit.onclick=()=>editDish(id);
+    adminPanel.style.display = "block";
 
-const del=document.createElement("button");
+    loginBox.style.display = "none";
 
-del.textContent="Supprimer";
+    showAdmin();
 
-del.onclick=()=>deleteDish(id);
+  } else {
 
-line.append(edit,del);
+    adminPanel.style.display = "none";
 
-list.appendChild(line);
+  }
 
 });
 
-}
+// AFFICHER GESTION DU MENU
 
-async function addDish(){
+function showAdmin() {
 
-const name=document.getElementById("dish").value.trim();
+  if (!auth.currentUser) return;
 
-const price=document.getElementById("price").value.trim();
+  adminList.innerHTML = "";
 
-if(!name||!price)return alert("Entrez le nom et le prix.");
+  Object.entries(dishes).forEach(([id, dish]) => {
 
-try{
+    const box = document.createElement("div");
 
-await db.ref("menu").push({name,price});
+    box.className = "adminDish";
 
-document.getElementById("dish").value="";
+    const name = document.createElement("p");
 
-document.getElementById("price").value="";
+    name.textContent =
 
-}catch(e){alert("Erreur d'enregistrement. Vérifiez les règles Firebase.");}
+      (dish.name || "") + " - " + (dish.price ?? "") + " DA";
 
-}
+    const edit = document.createElement("button");
 
-async function editDish(id){
+    edit.textContent = "Modifier";
 
-const d=dishes[id];
+    edit.onclick = () => editDish(id);
 
-const name=prompt("Nom du plat :",d.name);
+    const del = document.createElement("button");
 
-if(name===null)return;
+    del.textContent = "Supprimer";
 
-const price=prompt("Prix en DA :",d.price);
+    del.className = "danger";
 
-if(price===null)return;
+    del.onclick = () => deleteDish(id);
 
-try{await db.ref("menu/"+id).set({name:name.trim(),price:price.trim()});}
+    box.append(name, edit, del);
 
-catch(e){alert("Modification impossible.");}
+    adminList.appendChild(box);
 
-}
-
-async function deleteDish(id){
-
-if(confirm("Supprimer ce plat ?")){
-
-try{await db.ref("menu/"+id).remove();}
-
-catch(e){alert("Suppression impossible.");}
+  });
 
 }
 
+// AJOUTER OU MODIFIER UN PLAT
+
+document.getElementById("dishForm").onsubmit = async (event) => {
+
+  event.preventDefault();
+
+  if (!auth.currentUser) {
+
+    alert("Veuillez vous connecter.");
+
+    return;
+
+  }
+
+  const name = document.getElementById("dish").value.trim();
+
+  const price = document.getElementById("price").value.trim();
+
+  if (!name || price === "" || Number(price) < 0) {
+
+    alert("Vérifiez le nom et le prix.");
+
+    return;
+
+  }
+
+  try {
+
+    if (editingId) {
+
+      await menuRef.child(editingId).update({name, price});
+
+    } else {
+
+      await menuRef.push({name, price});
+
+    }
+
+    resetForm();
+
+  } catch (error) {
+
+    alert("Erreur Firebase : " + error.message);
+
+  }
+
+};
+
+// MODIFIER UN PLAT
+
+function editDish(id) {
+
+  const dish = dishes[id];
+
+  if (!dish) return;
+
+  editingId = id;
+
+  document.getElementById("dish").value = dish.name || "";
+
+  document.getElementById("price").value = dish.price || "";
+
+  document.getElementById("saveDish").textContent = "Enregistrer";
+
+  document.getElementById("cancelEdit").style.display = "inline-block";
+
+  window.scrollTo({top: 0, behavior: "smooth"});
+
 }
 
-async function logout(){
+// ANNULER MODIFICATION
 
-await auth.signOut();
+document.getElementById("cancelEdit").onclick = resetForm;
 
-document.getElementById("adminPanel").style.display="none";
+function resetForm() {
+
+  editingId = null;
+
+  document.getElementById("dishForm").reset();
+
+  document.getElementById("saveDish").textContent = "Ajouter";
+
+  document.getElementById("cancelEdit").style.display = "none";
 
 }
+
+// SUPPRIMER UN PLAT
+
+async function deleteDish(id) {
+
+  if (!auth.currentUser) return;
+
+  if (!confirm("Voulez-vous supprimer ce plat ?")) return;
+
+  try {
+
+    await menuRef.child(id).remove();
+
+  } catch (error) {
+
+    alert("Suppression impossible : " + error.message);
+
+  }
+
+}
+
+// DECONNEXION
+
+document.getElementById("logoutButton").onclick = async () => {
+
+  try {
+
+    await auth.signOut();
+
+    resetForm();
+
+    adminPanel.style.display = "none";
+
+  } catch (error) {
+
+    alert("Erreur de déconnexion : " + error.message);
+
+  }
+
+};
 
 </script>
 
