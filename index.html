@@ -140,24 +140,24 @@ return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 
 async function adminLogin(){
 
-const email = prompt("Email administrateur :");
-
+const email = window.prompt("Email :");
 if(!email)return;
 
-const password = prompt("Mot de passe :");
-
+const password = window.prompt("Mot de passe :");
 if(!password)return;
 
 try{
-
-await auth.signInWithEmailAndPassword(email,password);
+await auth.signInWithEmailAndPassword(email.trim(),password);
 
 document.getElementById("adminPanel").style.display="block";
 
 showAdmin();
 
-}catch(e){alert("Erreur Firebase : "+e.code+" - "+e.message);}
+}catch(e){
+alert("Erreur Firebase : "+e.code);
+}
 
+}
 }
 
 function showAdmin(){
